@@ -1011,6 +1011,8 @@ test('Grid links to the original two-page story and provides both sections in HT
   expect(doc.querySelector('.read').getAttribute('href')).toBe('../Grid.pdf');
   expect(fs.readFileSync(path.join(dir, '..', 'Grid.pdf')).subarray(0, 5).toString('ascii')).toBe('%PDF-');
   expect(doc.querySelectorAll('details .passage').length).toBe(2);
-  expect(doc.querySelector('#question a[href*="chrisdotsol/status/"]')).not.toBeNull();
-  expect(doc.querySelector('#question a[href*="grok/status/"]')).not.toBeNull();
+  expect(doc.querySelector('#question a[href="../Grid.pdf#page=2"]')).not.toBeNull();
+  for (const paper of ['1306.0533', '1608.05687']) {
+    expect(doc.querySelector(`#question a[href="https://arxiv.org/abs/${paper}"]`)).not.toBeNull();
+  }
 });
