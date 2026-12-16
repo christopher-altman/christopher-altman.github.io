@@ -1,0 +1,48 @@
+.cover {
+  background: #080f1c url('sky.jpg') center 50% / cover no-repeat;
+  padding-block: clamp(3rem,6vw,6.5rem);
+  border-block: 1px solid #263549;
+}
+.cover h1 { font-size:clamp(5rem,9.5vw,10rem); margin:.12em 0 .06em }
+.subtitle { font-style:italic; font-size:clamp(1.7rem,3vw,2.7rem) }
+.intro { display:grid; grid-template-columns:minmax(0,42rem) auto; align-items:center; gap:6%; padding:clamp(2.4rem,5vw,4.3rem) 0 2.4rem }
+.intro .label, #question .label { margin-bottom:1.5rem }
+article p:not(.label,.note) { font:clamp(1.16rem,1.55vw,1.3rem)/1.66 Georgia,serif; color:#e1e6ec; margin:0 0 1em }
+article .intro p.lede { color:#fbf5ed; font-size:clamp(1.63rem,2.68vw,2.28rem); line-height:1.3; letter-spacing:-.021em; margin-bottom:.7em; text-wrap:balance }
+.intro p:last-child, .passage p:last-child { margin-bottom:0 }
+aside { border-left:1px solid var(--line); padding:1.2rem 0 1.2rem clamp(1.6rem,4vw,4.5rem) }
+.read { display:inline-flex; font-size:.96rem; align-items:center; justify-content:space-between; min-width:10.3rem }
+.note { line-height:1.7 }
+details { border-block:1px solid var(--line) }
+summary { color:var(--gold); padding:1.35rem 0; cursor:pointer; font-weight:500 }
+summary:hover { color:white }
+summary:focus-visible { outline:2px solid var(--gold); outline-offset:4px }
+.prose { width:min(100%,42.5rem); margin-inline:auto }
+.prose a { color:#efca9f; text-decoration-color:#b3916c; text-decoration-thickness:1px }
+.prose a:hover { color:white }
+.fiction { padding:1rem 0 3rem }
+.fiction section { padding:2rem 0 0 }
+.fiction>.note:last-child { display:inline-block; margin-top:2rem }
+#question { padding:clamp(3.25rem,6vw,5.5rem) 0 2rem }
+h3 { font:normal clamp(1.55rem,2.4vw,2rem)/1.3 Georgia,serif; margin:1.65em 0 .6em; letter-spacing:-.015em }
+article #question .closing { border-top:1px solid var(--line); padding-top:1.25em; margin-top:1.5em; font-size:clamp(1.45rem,2.48vw,2rem); line-height:1.43; text-wrap:pretty; color:#f5e4ca }
+@media(max-width:900px) {
+  .intro { display:block; padding-bottom:2rem }
+  aside { padding:0; border:0; margin-top:1.7rem; display:flex; flex-wrap:wrap; gap:1rem 1.5rem; align-items:center }
+  aside .note { margin:0 }
+}
+@media(max-width:640px) {
+  .cover { background-image:linear-gradient(90deg,#080f1ce8,transparent 72%),url('sky.jpg'); background-position:68% 50%; padding-block:3.3rem }
+  .cover .label { text-shadow:0 1px 3px #080f1c }
+  .subtitle { font-size:1.48rem }
+  body>footer { font-size:.82rem }
+}
+@media print {
+  :root { color-scheme:light }
+  body,.cover { background:white }
+  body,article p,.cover p,article .intro p.lede,article #question .closing,.prose a { color:black !important; text-shadow:none }
+  header,nav,aside,body>footer,summary {display:none}
+  .cover,.intro,#question {padding:1rem 0}
+  .wrap,.prose {width:100%}
+  h2,h3 {break-after:avoid}
+}

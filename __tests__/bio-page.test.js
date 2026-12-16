@@ -141,6 +141,7 @@ test('canonical URLs, Open Graph URLs, and sitemap entries agree per page', () =
     [homeHtml, 'https://lab.christopheraltman.com/'],
     [bioHtml, 'https://lab.christopheraltman.com/bio/'],
     [fs.readFileSync(path.join(root, 'ad-astra', 'index.html'), 'utf8'), 'https://lab.christopheraltman.com/ad-astra/'],
+    [fs.readFileSync(path.join(root, 'ad-astra', 'grid', 'index.html'), 'utf8'), 'https://lab.christopheraltman.com/ad-astra/grid/'],
   ];
   const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map((match) => match[1]);
@@ -1001,4 +1002,15 @@ test('the astronautics section links to the complete local Amsterdam keynote', (
     expect(img.alt.trim().length).toBeGreaterThan(0);
     expect(fs.statSync(path.join(dir, decodeURIComponent(img.getAttribute('src')))).size).toBeGreaterThan(0);
   }
+});
+
+test('Grid links to the original two-page story and provides both sections in HTML', () => {
+  const dir = path.join(root, 'ad-astra', 'grid');
+  const doc = new JSDOM(fs.readFileSync(path.join(dir, 'index.html'), 'utf8')).window.document;
+  expect(doc.querySelector('a[download]').getAttribute('href')).toBe('../Grid.pdf');
+  expect(doc.querySelector('.read').getAttribute('href')).toBe('../Grid.pdf');
+  expect(fs.readFileSync(path.join(dir, '..', 'Grid.pdf')).subarray(0, 5).toString('ascii')).toBe('%PDF-');
+  expect(doc.querySelectorAll('details .passage').length).toBe(2);
+  expect(doc.querySelector('#question a[href*="chrisdotsol/status/"]')).not.toBeNull();
+  expect(doc.querySelector('#question a[href*="grok/status/"]')).not.toBeNull();
 });
