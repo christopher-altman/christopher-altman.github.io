@@ -1,0 +1,47 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; --sky:#09101b; --line:#303b4a; --gold:#efc698; --soft:#b3c2d4 }
+body { background:var(--sky); color:#f6f4f1; margin:0; font: 16px/1.55 system-ui,sans-serif }
+.wrap { width:min(1120px,88%); margin-inline:auto }
+a { color:inherit; text-underline-offset:4px }
+a:hover { color:var(--gold) }
+a:focus-visible { outline:3px solid var(--gold); outline-offset:5px }
+header,body>footer,nav,.actions { display:flex; align-items:center; justify-content:space-between; gap:1.5rem }
+header { min-height:70px; font-weight:550 }
+nav,body>footer { font-size:.88rem; color:var(--soft); font-weight:400 }
+header a,body>footer a { text-decoration:none }
+.sky { background:linear-gradient(90deg,rgba(3,8,19,.84),rgba(5,8,19,.05) 78%),url('milky-way.jpg') center 83%/cover; display:flex; align-items:center; min-height:clamp(310px,29vw,470px); padding-block:3rem }
+h1,h2,blockquote p,.signature,.subtitle { font-family:Georgia,'Times New Roman',serif; font-weight:400 }
+h1 { font-size:clamp(4.5rem,8.8vw,8.5rem); letter-spacing:-.055em; line-height:1.06; margin:.14em 0 .1em }
+.subtitle { font-size:clamp(1.35rem,2.35vw,2.1rem); margin:0; text-shadow:0 2px 6px #050819 }
+.label { font:600 .73rem/1.6 system-ui,sans-serif; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); margin:0 }
+h2 { margin:.4em 0 .65em; line-height:1.12; font-size:clamp(2rem,3.25vw,3rem); letter-spacing:-.035em }
+.story { display:grid; grid-template-columns:1.15fr 1fr; gap:7%; padding-block:clamp(2.25rem,5vw,5rem); align-items:start }
+.story p:not([class]) { font:1.22rem/1.62 Georgia,serif; color:#e0e5eb; margin:0 0 1em }
+.signature { font-style:italic; color:var(--gold); font-size:1.32rem }
+figure { margin:2.15rem 0 0 }
+img { display:block; width:100%; height:auto }
+figcaption,.note,blockquote footer { font-size:.84rem; letter-spacing:.018em; color:var(--soft); margin:.85rem 0 0 }
+.actions { justify-content:flex-start; flex-wrap:wrap; gap:1.2rem; margin-top:2rem; font-size:.91rem }
+.read { padding:.85em 1.2em; background:#efddc4; color:var(--sky); text-decoration:none; border-radius:4px; font-weight:620 }
+.read span { margin-left:.65em }
+.read:hover { color:var(--sky); background:white }
+blockquote { border-block:1px solid var(--line); padding:clamp(2.4rem,5vw,4.8rem) 8%; text-align:center; margin:0 }
+blockquote p { font-size:clamp(1.42rem,2.6vw,2.1rem); line-height:1.42; margin:0 auto 1em; max-width:48ch; text-wrap:balance }
+section { padding:2.4rem 0 3.5rem }
+.gallery { display:grid; grid-template-columns:1.52fr 1fr 1.48fr; gap:1rem }
+.gallery img { height:100%; object-fit:cover }
+body>footer { border-top:1px solid var(--line); padding:2rem 0; flex-wrap:wrap }
+@media(max-width:800px){
+  .story { grid-template-columns:1fr; gap:2rem }
+  figure { margin:0 }
+  .gallery { grid-template-columns:1fr 1.48fr; gap:.55rem }
+  .gallery a:first-child { grid-column:1/-1 }
+  .sky { background-position:43% center; min-height:280px }
+  .story p:not([class]) { font-size:1.15rem }
+  .label { font-size:.66rem; letter-spacing:.11em }
+  blockquote { padding-inline:0 }
+  header,nav,body>footer { font-size:.82rem; gap:.8rem }
+  header { min-height:58px }
+  .actions { font-size:.83rem; gap:1rem }
+}
+@media(max-width:370px){nav a:first-child{display:none}.read{padding-inline:.75rem}.actions{gap:.8rem}}

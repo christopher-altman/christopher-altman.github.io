@@ -140,6 +140,7 @@ test('canonical URLs, Open Graph URLs, and sitemap entries agree per page', () =
   const pages = [
     [homeHtml, 'https://lab.christopheraltman.com/'],
     [bioHtml, 'https://lab.christopheraltman.com/bio/'],
+    [fs.readFileSync(path.join(root, 'ad-astra', 'index.html'), 'utf8'), 'https://lab.christopheraltman.com/ad-astra/'],
   ];
   const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map((match) => match[1]);
@@ -967,7 +968,7 @@ test('lab naming, personal-site naming, update date, and dual IJTP records stay 
 
   expect(document.querySelector('.site-nav a[href="https://www.christopheraltman.com"]').textContent.trim())
     .toBe('Personal');
-  expect(document.querySelector('.footer-copyright').textContent).toContain('Updated 1 September 2026');
+  expect(document.querySelector('.footer-copyright').textContent).toContain('Updated 17 December 2026');
   expect(homeDocument.querySelector('meta[name="twitter:title"]').content)
     .toBe('Frontier AI Lab | Christopher Altman');
   expect(bioHtml).not.toMatch(/Frontier Lab|Research Lab|Frontier AI Research Lab|Personal site/);
@@ -983,4 +984,21 @@ test('machine-readable backend identifier uses inline code semantics', () => {
   expect(backendIdentifier.textContent).toBe('ibm_fez');
   expect(bioCss).toMatch(/\.bio-prose code\s*\{[^}]*background:\s*color-mix\(/s);
   expect(bioCss).toMatch(/\.bio-prose code\s*\{[^}]*border-radius:\s*0\.3rem;/s);
+});
+
+test('the astronautics section links to the complete local Amsterdam keynote', () => {
+  const bio = new JSDOM(bioHtml).window.document;
+  expect(bio.querySelector('#astronautics a[href="../ad-astra/"]')).not.toBeNull();
+  const dir = path.join(root, 'ad-astra');
+  const page = new JSDOM(fs.readFileSync(path.join(dir, 'index.html'), 'utf8')).window.document;
+  const pdf = page.querySelector('a[download]').getAttribute('href');
+  expect(page.querySelector('meta[name="citation_pdf_url"]').content)
+    .toBe('https://lab.christopheraltman.com/ad-astra/' + pdf);
+  expect(require('crypto').createHash('sha256').update(fs.readFileSync(path.join(dir, pdf))).digest('hex'))
+    .toBe('da888d82264d137fc9ce82975b62d68b706d2c85afedc1bb03f3c72db39eb8c2');
+  expect(page.images.length).toBe(4);
+  for (const img of page.images) {
+    expect(img.alt.trim().length).toBeGreaterThan(0);
+    expect(fs.statSync(path.join(dir, decodeURIComponent(img.getAttribute('src')))).size).toBeGreaterThan(0);
+  }
 });
