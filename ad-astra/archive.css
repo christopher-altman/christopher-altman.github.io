@@ -16,7 +16,7 @@ h1 { font-size:clamp(4.5rem,8.8vw,8.5rem); letter-spacing:-.055em; line-height:1
 .label { font:600 .73rem/1.6 system-ui,sans-serif; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); margin:0 }
 h2 { margin:.4em 0 .65em; line-height:1.12; font-size:clamp(2rem,3.25vw,3rem); letter-spacing:-.035em }
 .story { display:grid; grid-template-columns:1.15fr 1fr; gap:7%; padding-block:clamp(2.25rem,5vw,5rem); align-items:start }
-.story .label { margin-bottom:1rem }
+.story .label { margin-bottom:1.5rem }
 .story p:not([class]) { font:1.22rem/1.62 Georgia,serif; color:#e0e5eb; margin:0 0 1em }
 .signature { font-style:italic; color:var(--gold); font-size:1.32rem }
 figure { margin:2.15rem 0 0 }
